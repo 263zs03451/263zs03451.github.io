@@ -144,3 +144,101 @@ tbody tr {
 tbody tr:hover {
   background-color: #f8fafc;
 }
+/* コンテンツを中央に配置し、最大幅を制限 */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: var(--bg-surface);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* ヘッダー（名前と写真）を横並びまたは中央揃えに */
+.profile-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* プロフィール画像を丸くトリミングして少し影をつける */
+.profile-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--theme-light);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Worksの中の入れ子リストの余白調整 */
+ul ul {
+  margin-top: 0.5em;
+  margin-left: 1em;
+}
+/* --------------------
+  レスポンシブ対応（スマホ・タブレット向け）
+-------------------- */
+
+@media screen and (max-width: 600px) {
+  /* 画面全体の余白を詰めて表示領域を広くする */
+  body {
+    padding: 16px 12px;
+  }
+
+  /* カード内の余白もスマホサイズに最適化 */
+  .container {
+    padding: 24px 16px;
+    border-radius: 8px;
+  }
+
+  /* 見出しの文字サイズを少しコンパクトに */
+  h1 {
+    font-size: 1.6rem;
+    margin-top: 0.5em;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin-top: 1.6em;
+  }
+
+  /* プロフィール画像を少し小さくしてバランスを取る */
+  .profile-img {
+    width: 140px;
+    height: 140px;
+  }
+
+  /* 表（table）を縦並びのカード風にして読みやすくする */
+  table,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  /* 項目名（th）を上の見出しバーのように見せる */
+  th {
+    border-bottom: none;
+    padding: 0.6rem 1rem 0.2rem;
+    font-size: 0.85rem;
+  }
+
+  /* 内容（td）をその下に配置し、行ごとの区切り線を維持 */
+  td {
+    padding: 0.3rem 1rem 0.8rem;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  /* 最後の行の下線は消す */
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* メールアドレスなどの長い英数字が画面外にはみ出さないように折り返す */
+  a {
+    word-break: break-word;
+  }
+}
